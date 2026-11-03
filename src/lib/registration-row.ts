@@ -19,7 +19,7 @@ export function toSheetRow(d: Parsed, now: Date = new Date()): string[] {
       .formatToParts(now)
       .map((p) => [p.type, p.value]),
   );
-  const time = `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}:${parts.second}`;
+  const time = `${parts["day"]}/${parts["month"]}/${parts["year"]} ${parts["hour"]}:${parts["minute"]}:${parts["second"]}`;
   const names = [`${d.leaderName} (Đội trưởng)`, ...d.members.map((m) => m.name)];
   return [
     time,
