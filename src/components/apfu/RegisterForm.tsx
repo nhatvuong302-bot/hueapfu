@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Info, Loader2, Plus, Send, Trash2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { AlertCircle, CheckCircle2, Loader2, Plus, Send, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { TEAM_MAX, registrationSchema, type RegistrationInput } from "@/lib/competition";
+import { submitRegistration } from "@/lib/registration.functions";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -210,6 +212,11 @@ export function RegisterForm() {
                     />
                   </Field>
 
+                  {submitError && (
+                    <div className="flex gap-2 rounded-xl border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive md:col-span-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {submitError}
+                    </div>
+                  )}
                   <div className="md:col-span-2">
                     <button
                       type="submit"
@@ -217,7 +224,7 @@ export function RegisterForm() {
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 font-display text-base font-semibold text-primary-foreground shadow-glow-strong transition-transform hover:scale-[1.01] disabled:opacity-70"
                     >
                       {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                      Gửi đăng ký
+                      {isSubmitting ? "Đang gửi..." : "Gửi đăng ký"}
                     </button>
                   </div>
                 </form>
