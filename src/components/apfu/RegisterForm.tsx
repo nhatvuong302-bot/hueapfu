@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Info, Loader2, Plus, Send, Trash2 } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { AlertCircle, CheckCircle2, Loader2, Plus, Send, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { TEAM_MAX, registrationSchema, type RegistrationInput } from "@/lib/competition";
+import { submitRegistration } from "@/lib/registration.functions";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -32,8 +34,12 @@ function Field({
   );
 }
 
+type Saved = { teamName: string; savedAt: string; leader: string; email: string; size: number };
+
 export function RegisterForm() {
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<Saved | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const submit = useServerFn(submitRegistration);
   const {
     register,
     control,
@@ -47,11 +53,28 @@ export function RegisterForm() {
   const { fields, append, remove } = useFieldArray({ control, name: "members" });
 
   const onSubmit = async (data: RegistrationInput) => {
-    // TODO: kết nối backend (Lovable Cloud / Google Sheets) tại đây.
-    await new Promise((r) => setTimeout(r, 700));
-    setDone(data.teamName);
-    toast.success("Đã ghi nhận thông tin đăng ký (bản demo)");
-    reset({ members: [{ name: "" }] });
+    setSubmitError(null);
+    try {
+      const res = await submit({ data });
+      if (!res.ok) {
+        setSubmitError(res.error);
+        toast.error(res.error);
+        return;
+      }
+      setDone({
+        teamName: res.teamName,
+        savedAt: res.savedAt,
+        leader: data.leaderName.trim(),
+        email: data.email.trim(),
+        size: data.members.length + 1,
+      });
+      toast.success(`Đăng ký thành công! Đội “${res.teamName}” đã được ghi nhận.`);
+      reset({ members: [{ name: "" }] });
+    } catch {
+      const msg = "Có lỗi kết nối. Vui lòng kiểm tra mạng và thử lại.";
+      setSubmitError(msg);
+      toast.error(msg);
+    }
   };
 
   const memberErr = errors.members?.root?.message ?? errors.members?.message;
@@ -74,21 +97,35 @@ export function RegisterForm() {
         <Reveal>
           <div className="rounded-3xl bg-brand p-px shadow-glow-strong">
             <div className="rounded-[calc(1.5rem-1px)] bg-card/95 p-6 backdrop-blur-xl md:p-10">
-              <div className="mb-8 flex gap-3 rounded-xl border border-cyan/30 bg-deep/60 p-4 text-sm text-muted-foreground">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                <p>
-                  Đây là giao diện đăng ký phiên bản 1.0, sẵn sàng kết nối hệ thống lưu trữ (Lovable Cloud, Google
-                  Sheets…). Hiện tại dữ liệu <strong className="text-foreground">chưa được gửi đi</strong>.
-                </p>
-              </div>
-
               {done ? (
-                <div className="py-10 text-center">
-                  <CheckCircle2 className="mx-auto h-14 w-14 text-cyan" />
-                  <h3 className="mt-5 text-2xl font-bold">Cảm ơn đội “{done}”!</h3>
-                  <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-                    Thông tin đã hợp lệ. Khi hệ thống được kết nối, BTC sẽ liên hệ qua email đội trưởng.
+                <div className="py-8 text-center" role="status" aria-live="polite">
+                  <CheckCircle2 className="mx-auto h-16 w-16 text-cyan" />
+                  <h3 className="mt-5 text-2xl font-bold md:text-3xl">Đăng ký thành công!</h3>
+                  <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+                    Thông tin của đội đã được lưu vào danh sách đăng ký của Ban tổ chức.
                   </p>
+                  <dl className="mx-auto mt-8 grid max-w-lg gap-3 rounded-2xl border border-cyan/30 bg-deep/60 p-5 text-left text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-muted-foreground">Tên đội thi</dt>
+                      <dd className="font-semibold">{done.teamName}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Thời gian ghi nhận</dt>
+                      <dd className="font-semibold">{done.savedAt}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Đội trưởng</dt>
+                      <dd className="font-semibold">{done.leader}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Số thành viên</dt>
+                      <dd className="font-semibold">{done.size} người</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-muted-foreground">Email liên hệ</dt>
+                      <dd className="font-semibold break-all">{done.email}</dd>
+                    </div>
+                  </dl>
                   <button
                     type="button"
                     onClick={() => setDone(null)}
@@ -175,6 +212,11 @@ export function RegisterForm() {
                     />
                   </Field>
 
+                  {submitError && (
+                    <div className="flex gap-2 rounded-xl border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive md:col-span-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {submitError}
+                    </div>
+                  )}
                   <div className="md:col-span-2">
                     <button
                       type="submit"
@@ -182,7 +224,7 @@ export function RegisterForm() {
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 font-display text-base font-semibold text-primary-foreground shadow-glow-strong transition-transform hover:scale-[1.01] disabled:opacity-70"
                     >
                       {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                      Gửi đăng ký
+                      {isSubmitting ? "Đang gửi..." : "Gửi đăng ký"}
                     </button>
                   </div>
                 </form>
