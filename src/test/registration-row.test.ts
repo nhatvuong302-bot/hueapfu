@@ -19,5 +19,5 @@ describe("Google Sheet row", () => {
   it("counts the leader in team size", () => expect(row[6]).toBe("3"));
   it("lists the leader first, then members", () =>
     expect(row[7]).toBe("Nguyễn Văn A (Đội trưởng); Trần B; Lê C"));
-  it("records time in Vietnam timezone", () => expect(row[0]).toContain("17:00"));
+  it("records time in Vietnam timezone", () => expect(row[0]).toBe("03/11/2026 17:00:00"));
 });
