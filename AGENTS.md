@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Competition facts (team size, timings, Round 2 criteria) and the registration validation schema live in `src/lib/competition.ts`; UI reads from there so one edit updates every section. Rules are covered by `src/test/competition.test.ts`.
+- The landing page is one scrolling page (`src/routes/index.tsx`) composed of section components in `src/components/apfu/`, because the brief explicitly asked for a single landing page with in-page navigation.
