@@ -1,4 +1,5 @@
-import { Building2, Cpu, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Cpu, ExternalLink, FileSpreadsheet, GraduationCap, Lock, Mail, MapPin, Phone } from "lucide-react";
+import { REGISTRATION_COLUMNS, REGISTRATION_SHEET_URL } from "@/lib/sheets-config";
 import { TBA } from "@/lib/competition";
 import { Logo, NAV_ITEMS } from "./Navbar";
 import { Reveal } from "./Reveal";
@@ -26,6 +27,33 @@ export function Organizers() {
                 <span className="text-xs text-muted-foreground">[Logo chính thức]</span>
               </div>
             ))}
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-10">
+          <div className="flex flex-col gap-6 rounded-2xl border border-cyan/30 bg-card/60 p-6 md:flex-row md:items-center md:p-8">
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-deep text-cyan">
+              <FileSpreadsheet className="h-7 w-7" />
+            </div>
+            <div className="flex-1">
+              <p className="font-display text-xs uppercase tracking-[0.25em] text-cyan">Dành cho Ban tổ chức</p>
+              <h3 className="mt-1 text-lg font-semibold">Danh sách đội đăng ký trên Google Sheet</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Mỗi lượt đăng ký thành công được thêm tự động thành một dòng mới, gồm các cột:{" "}
+                {REGISTRATION_COLUMNS.join(", ")}.
+              </p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Lock className="h-3.5 w-3.5" /> Chỉ tài khoản Google được BTC chia sẻ quyền mới mở được bảng tính.
+              </p>
+            </div>
+            <a
+              href={REGISTRATION_SHEET_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-cyan/50 px-5 py-3 text-sm font-semibold text-cyan transition hover:bg-cyan hover:text-primary-foreground"
+            >
+              Mở Google Sheet <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
         </Reveal>
       </div>
