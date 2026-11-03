@@ -1,4 +1,6 @@
 /** Digital gateway visual: concentric rotating rings, glowing core, data nodes. Pure CSS/SVG. */
+const f = (n: number) => Math.round(n * 100) / 100;
+
 export function Portal() {
   const nodes = Array.from({ length: 12 }, (_, i) => i);
   return (
@@ -23,8 +25,8 @@ export function Portal() {
           return (
             <circle
               key={i}
-              cx={200 + Math.cos(a) * 172}
-              cy={200 + Math.sin(a) * 172}
+              cx={f(200 + Math.cos(a) * 172)}
+              cy={f(200 + Math.sin(a) * 172)}
               r={i % 3 === 0 ? 4 : 2}
               fill={i % 3 === 0 ? "var(--cyan)" : "var(--electric)"}
             />
@@ -61,10 +63,10 @@ export function Portal() {
           return (
             <line
               key={i}
-              x1={200 + Math.cos(a) * 158}
-              y1={200 + Math.sin(a) * 158}
-              x2={200 + Math.cos(a) * (i % 3 === 0 ? 146 : 152)}
-              y2={200 + Math.sin(a) * (i % 3 === 0 ? 146 : 152)}
+              x1={f(200 + Math.cos(a) * 158)}
+              y1={f(200 + Math.sin(a) * 158)}
+              x2={f(200 + Math.cos(a) * (i % 3 === 0 ? 146 : 152))}
+              y2={f(200 + Math.sin(a) * (i % 3 === 0 ? 146 : 152))}
               stroke="var(--cyan)"
               strokeOpacity="0.6"
               strokeWidth="1.5"
