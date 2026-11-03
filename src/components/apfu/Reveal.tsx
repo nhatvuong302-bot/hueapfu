@@ -7,7 +7,7 @@ export function Reveal({
   delay = 0,
 }: {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function Reveal({
     if (!el) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setVisible(true);
           io.disconnect();
         }
@@ -48,7 +48,7 @@ export function SectionHeading({
 }: {
   eyebrow: string;
   title: ReactNode;
-  description?: ReactNode;
+  description?: ReactNode | undefined;
 }) {
   return (
     <Reveal className="mx-auto mb-14 max-w-3xl text-center">
