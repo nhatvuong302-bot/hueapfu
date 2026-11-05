@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HUE APFU – Cuộc thi AI & Công nghệ số" },
+      { title: "HUE APFU | AI & Digital Challenge" },
       { name: "description", content: "Cuộc thi AI & Công nghệ số dành cho sinh viên – Trường Đại học Kinh tế, Đại học Huế." },
       { name: "theme-color", content: "#0b1230" },
     ],
@@ -94,7 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
