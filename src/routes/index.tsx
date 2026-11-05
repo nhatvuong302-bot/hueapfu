@@ -5,7 +5,7 @@ import { About, Criteria, Faq, Format, Rules, Timeline } from "@/components/apfu
 import { RegisterForm } from "@/components/apfu/RegisterForm";
 import { Footer, Organizers } from "@/components/apfu/Footer";
 
-const title = "HUE APFU – Cuộc thi AI & Công nghệ số | Beyond the Digital Frontier";
+const title = "HUE APFU | AI & Digital Challenge";
 const description =
   "HUE APFU – cuộc thi Trí tuệ nhân tạo và Công nghệ số dành cho sinh viên, Trường Đại học Kinh tế, Đại học Huế. Vượt qua giới hạn – Khám phá chân trời số.";
 
