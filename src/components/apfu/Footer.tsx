@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import eisLogo from "@/assets/club-ai-digital.jpg";
-import clubLogo from "@/assets/eis-faculty.jpg";
-import universityLogo from "@/assets/university-economics-hue.jpg";
+import eisLogo from "@/assets/club-ai-digital.jpg.asset.json";
+import clubLogo from "@/assets/eis-faculty.jpg.asset.json";
+import universityLogo from "@/assets/university-economics-hue.jpg.asset.json";
 import { TBA } from "@/lib/competition";
 import { Logo, NAV_ITEMS } from "./Navbar";
 import { Reveal } from "./Reveal";
