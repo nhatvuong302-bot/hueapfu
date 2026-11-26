@@ -7,9 +7,18 @@ import { Logo, NAV_ITEMS } from "./Navbar";
 import { Reveal } from "./Reveal";
 
 const ORGANIZERS = [
-  { logo: eisLogo.url, name: "Khoa Hệ thống Thông tin Kinh tế" },
-  { logo: clubLogo.url, name: "Câu lạc bộ AI và Công nghệ số" },
-  { logo: universityLogo.url, name: "Trường Đại học Kinh tế, Đại học Huế" },
+  {
+    logo: eisLogo,
+    name: "Khoa Hệ thống Thông tin Kinh tế",
+  },
+  {
+    logo: clubLogo,
+    name: "Câu lạc bộ AI và Công nghệ số",
+  },
+  {
+    logo: universityLogo,
+    name: "Trường Đại học Kinh tế, Đại học Huế",
+  },
 ];
 
 export function Organizers() {
