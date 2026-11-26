@@ -15,7 +15,7 @@ export function Logo() {
   return (
     <a href="#trang-chu" className="group flex items-center gap-2.5" aria-label="HUE APFU – Trang chủ">
       <span className="relative grid h-9 w-9 place-items-center rounded-lg border border-cyan/40 bg-deep">
-        <span className="absolute inset-1 rounded-md border border-electric/50 transition-transform duration-500 group-hover:rotate-45" />
+        <span className="public/apple-touch-icon.png" />
         <span className="h-2 w-2 rounded-full bg-cyan shadow-glow" />
       </span>
       <span className="font-display text-lg font-bold tracking-[0.12em]">
