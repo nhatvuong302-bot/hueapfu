@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import eisLogo from "src/assets/412414535_853771426750315_3748308030061456380_n.jpg";
-import clubLogo from "src/assets/471718303_1040413111458821_6538851684560776734_n.jpg";
-import universityLogo from "src/assets/778957723_1483383803808505_8539087834478914552_n.jpg";
+import eisLogo from "@/assets/club-ai-digital.jpg.asset.json";
+import clubLogo from "@/assets/eis-faculty.jpg.asset.json";
+import universityLogo from "@/assets/university-economics-hue.jpg.asset.json";
 import { TBA } from "@/lib/competition";
 import { Logo, NAV_ITEMS } from "./Navbar";
 import { Reveal } from "./Reveal";
