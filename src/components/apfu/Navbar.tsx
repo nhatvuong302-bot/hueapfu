@@ -14,11 +14,10 @@ export const NAV_ITEMS = [
 export function Logo() {
   return (
     <a href="#trang-chu" className="group flex items-center gap-2.5" aria-label="HUE APFU – Trang chủ">
-      <img
-        src="/favicon.png"
+      <img>src="/favicon.png"
         alt="APFU Logo"
         className="h-9 w-9 rounded-xl object-cover"
-      />
+      </img>
       <span className="font-display text-lg font-bold tracking-[0.12em]">
         HUE <span className="text-gradient">APFU</span>
       </span>
