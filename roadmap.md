@@ -1,0 +1,3 @@
+- [x] Thay ba biểu tượng đơn vị bằng logo người dùng đã gửi.
+- [x] Xóa nhãn "[Logo chính thức]" và khối "Dành cho Ban tổ chức" khỏi trang.
+- [x] Kiểm tra bản xem trước ở máy tính và điện thoại; hoàn tất danh sách và commit thay đổi.
