@@ -4,10 +4,6 @@ import { Portal } from "./Portal";
 export function Hero() {
   return (
     <section id="trang-chu" className="relative overflow-hidden pt-28 md:pt-32">
-      <div className="pointer-events-none absolute inset-0 grid-bg" />
-      <div className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-electric/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-violet/15 blur-[120px]" />
-
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
         <div className="text-center lg:text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs uppercase tracking-[0.22em] text-cyan backdrop-blur">

@@ -17,7 +17,7 @@ export function Logo() {
        <img
         src="/favicon.png"
         alt="APFU Logo"
-        className="h-9 w-9 rounded-xl object-cover"
+        className="apfu-mark h-9 w-9 rounded-xl object-cover"
       />
       <span className="font-display text-lg font-bold tracking-[0.12em]">
         HUE <span className="text-gradient">APFU</span>

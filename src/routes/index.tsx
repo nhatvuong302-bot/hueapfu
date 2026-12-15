@@ -25,7 +25,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
+    <div className="isolate min-h-screen overflow-x-hidden bg-background">
+      <div className="apfu-sky pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="apfu-stars" />
+        <span className="apfu-meteor" />
+        <span className="apfu-meteor" />
+        <span className="apfu-meteor" />
+      </div>
       <Navbar />
       <main>
         <Hero />
