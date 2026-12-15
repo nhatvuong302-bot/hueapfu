@@ -1,3 +1,5 @@
+import companions from "@/assets/portal-companions.svg";
+
 /** Digital gateway visual: concentric rotating rings, glowing core, data nodes. Pure CSS/SVG. */
 const f = (n: number) => Math.round(n * 100) / 100;
 
@@ -109,6 +111,12 @@ export function Portal() {
           <span className="font-display text-sm font-bold tracking-[0.35em] text-foreground/90 sm:text-base">AI</span>
         </div>
       </div>
+
+      <img
+        src={companions}
+        alt=""
+        className="pointer-events-none absolute inset-0 size-full select-none"
+      />
 
       {/* floating chips */}
       <div className="absolute left-[2%] top-[18%] glass rounded-xl px-3 py-2 text-xs animate-float">

@@ -30,7 +30,7 @@ export function Organizers() {
           <div className="grid gap-5 md:grid-cols-3">
             {ORGANIZERS.map((o) => (
               <div key={o.name} className="flex flex-col items-center gap-4 glass rounded-2xl p-8 text-center">
-                <div className="grid h-28 w-28 place-items-center overflow-hidden rounded-xl border border-border bg-card">
+                <div className="apfu-emblem grid h-28 w-28 place-items-center overflow-hidden rounded-xl border border-border bg-card">
                   <img src={o.logo} alt={`Logo ${o.name}`} className="h-full w-full object-contain" />
                 </div>
                 <span className="font-display font-semibold">{o.name}</span>

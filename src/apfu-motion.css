@@ -1,0 +1,166 @@
+/* The sky sits behind the landing page, including its translucent sections. */
+.apfu-sky {
+  background:
+    radial-gradient(ellipse at 7% 22%, #0039545e, transparent 37%),
+    radial-gradient(ellipse at 95% 68%, #25226868, transparent 36%),
+    radial-gradient(ellipse at 45% 112%, #27145955, transparent 42%), #040814;
+}
+
+.apfu-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #639dff0c 1px, transparent 1px),
+    linear-gradient(to bottom, #639dff0c 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse, #0005, #000 82%);
+}
+
+.apfu-sky::after {
+  content: "";
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(90vw, 78vh);
+  aspect-ratio: 1;
+  border: 1px dashed #548dff38;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 3px, #44eaff88 3px, transparent 4px),
+    radial-gradient(circle at 50% calc(100% - 3px), #aa7aff88 3px, transparent 4px),
+    radial-gradient(circle closest-side, transparent 84%, #437ef51a 84.3%, transparent 84.6%);
+}
+
+/* Different tile sizes keep the two layers of stars from moving in lockstep. */
+.apfu-stars,
+.apfu-stars::before,
+.apfu-stars::after {
+  position: absolute;
+  inset: -6px 0;
+  mask-image: radial-gradient(ellipse, #0006, #000 80%);
+}
+
+.apfu-stars::before,
+.apfu-stars::after {
+  content: "";
+  mask-image: none;
+}
+
+.apfu-stars::before {
+  background:
+    radial-gradient(circle at 13% 42%, #7ee9ff96 1px, transparent 1.6px) 0 0 / 211px 231px,
+    radial-gradient(circle at 68% 19%, #9099ff9e 1.2px, transparent 1.9px) 0 0 / 277px 173px,
+    radial-gradient(circle at 47% 85%, #a0a0ff88 0.7px, transparent 1.4px) 0 0 / 173px 129px;
+}
+
+.apfu-stars::after {
+  background:
+    radial-gradient(circle at 79% 64%, #aabaffb3 1px, transparent 1.5px) 0 0 / 233px 153px,
+    radial-gradient(circle at 29% 84%, #73defc75 0.7px, transparent 1.4px) 0 0 / 131px 209px,
+    radial-gradient(circle at 18% 11%, #90dfffaa 1px, transparent 1.8px) 0 0 / 359px 251px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .apfu-sky::after {
+    animation: spin-slow 55s linear infinite;
+  }
+
+  .apfu-stars::before {
+    animation: apfu-twinkle 3.6s ease-in-out infinite alternate;
+  }
+
+  .apfu-stars::after {
+    animation: apfu-twinkle 4.9s ease-in-out infinite alternate-reverse;
+  }
+
+  .apfu-meteor {
+    position: absolute;
+    left: 29%;
+    top: 15%;
+    width: clamp(55px, 8vw, 110px);
+    height: 1.5px;
+    rotate: -26deg;
+    opacity: 0;
+    background: linear-gradient(to right, #bdffff, #35bcfb99 12%, transparent);
+    animation: apfu-streak 9.6s -0.8s linear infinite;
+  }
+
+  .apfu-meteor:nth-of-type(2) {
+    left: 98%;
+    top: 24%;
+    animation-duration: 11.4s;
+    animation-delay: -5s;
+  }
+
+  .apfu-meteor:nth-of-type(3) {
+    left: 26%;
+    top: 73%;
+    animation-duration: 13.2s;
+    animation-delay: -3.4s;
+  }
+
+  .apfu-mark {
+    animation: apfu-halo 3.5s ease-in-out infinite;
+  }
+
+  .apfu-emblem,
+  .apfu-icon {
+    animation: apfu-float 4s ease-in-out infinite;
+  }
+
+  .apfu-emblem {
+    animation-duration: 5.6s;
+  }
+
+  :nth-child(2n) > .apfu-emblem,
+  .reveal:nth-child(2n) .apfu-icon {
+    animation-delay: -1.8s;
+  }
+
+  :nth-child(3n) > .apfu-emblem,
+  .reveal:nth-child(3n) .apfu-icon {
+    animation-delay: -3.2s;
+  }
+
+  .reveal[data-visible="true"] .apfu-score-ring {
+    animation: apfu-score-turn 1.25s ease-out both;
+  }
+
+  .reveal[data-visible="true"] .apfu-score-bar {
+    transform-origin: left;
+    animation: apfu-fill 1.15s ease-out both;
+  }
+}
+
+@keyframes apfu-twinkle {
+  from { opacity: 0.36; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 4px; }
+}
+
+@keyframes apfu-streak {
+  0% { translate: 0 0; opacity: 0; }
+  6% { opacity: 0.8; }
+  14%, 100% { translate: -23vw 11.2vw; opacity: 0; }
+}
+
+@keyframes apfu-float {
+  0%, 100% { translate: 0 2px; }
+  50% { translate: 0 -3px; }
+}
+
+@keyframes apfu-halo {
+  0%, 100% { box-shadow: 0 0 6px #00f0ff1a; }
+  50% { box-shadow: 0 0 17px #00f0ff66; }
+}
+
+@keyframes apfu-score-turn {
+  from { transform: rotate(-50deg) scale(0.92); }
+  to { transform: rotate(0) scale(1); }
+}
+
+@keyframes apfu-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

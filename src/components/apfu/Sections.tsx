@@ -50,7 +50,7 @@ export function About() {
             <Reveal key={v.title} delay={i * 80}>
               <div className="group h-full glass rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/50 hover:shadow-glow">
                 <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-cyan/30 bg-deep text-cyan transition-colors group-hover:bg-cyan group-hover:text-primary-foreground">
-                  <v.icon className="h-6 w-6" />
+                  <v.icon className="apfu-icon h-6 w-6" />
                 </div>
                 <h3 className="text-lg font-semibold">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
@@ -95,7 +95,7 @@ export function Format() {
             <Reveal key={f.label} delay={i * 100}>
               <div className="relative overflow-hidden glass rounded-3xl p-8 text-center">
                 <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan/10 blur-2xl" />
-                <f.icon className="mx-auto h-8 w-8 text-cyan" />
+                <f.icon className="apfu-icon mx-auto h-8 w-8 text-cyan" />
                 <div className="mt-5 font-display text-6xl font-bold text-gradient">{f.value}</div>
                 <div className="mt-1 text-sm uppercase tracking-[0.2em] text-muted-foreground">{f.unit}</div>
                 <div className="mt-4 text-lg font-semibold">{f.label}</div>
@@ -151,7 +151,7 @@ export function Rules() {
         <div className="grid gap-5 lg:grid-cols-3">
           <Reveal>
             <div className="h-full glass rounded-3xl p-8">
-              <Users className="h-9 w-9 text-cyan" />
+              <Users className="apfu-icon h-9 w-9 text-cyan" />
               <h3 className="mt-5 text-xl font-semibold">Đội thi</h3>
               <p className="mt-3 text-muted-foreground">
                 Mỗi đội có từ <strong className="text-foreground">{TEAM_MIN}–{TEAM_MAX} thành viên</strong>. Đối tượng
@@ -161,7 +161,7 @@ export function Rules() {
           </Reveal>
           <Reveal delay={100}>
             <div className="h-full glass rounded-3xl p-8">
-              <Wand2 className="h-9 w-9 text-cyan" />
+              <Wand2 className="apfu-icon h-9 w-9 text-cyan" />
               <h3 className="mt-5 text-xl font-semibold">Công cụ AI</h3>
               <p className="mt-3 text-muted-foreground">
                 Thí sinh được <strong className="text-foreground">tự do lựa chọn công cụ AI</strong>. Ưu tiên sử dụng
@@ -171,7 +171,7 @@ export function Rules() {
           </Reveal>
           <Reveal delay={200}>
             <div className="h-full rounded-3xl border border-cyan/40 bg-card/70 p-8 shadow-glow">
-              <FileText className="h-9 w-9 text-cyan" />
+              <FileText className="apfu-icon h-9 w-9 text-cyan" />
               <h3 className="mt-5 text-xl font-semibold">Hồ sơ dự thi</h3>
               <ul className="mt-4 space-y-3">
                 {SUBMISSION.map((s) => (
@@ -210,7 +210,7 @@ export function Criteria() {
           <Reveal>
             <div className="relative grid h-full place-items-center glass rounded-3xl p-10">
               <div className="relative grid h-56 w-56 place-items-center rounded-full">
-                <svg viewBox="0 0 200 200" className="absolute inset-0 -rotate-90">
+                <svg viewBox="0 0 200 200" className="apfu-score-ring absolute inset-0 -rotate-90">
                   {(() => {
                     const r = 88;
                     const c = 2 * Math.PI * r;
@@ -258,7 +258,7 @@ export function Criteria() {
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-deep">
                     <div
-                      className="h-full rounded-full bg-brand shadow-glow"
+                      className="apfu-score-bar h-full rounded-full bg-brand shadow-glow"
                       style={{ width: `${(k.points / 25) * 100}%` }}
                     />
                   </div>
@@ -300,7 +300,7 @@ export function Timeline() {
               <Reveal key={t.title} delay={i * 90}>
                 <li className="relative flex gap-5 pl-0 md:flex-col md:items-center md:text-center">
                   <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cyan/60 bg-deep text-cyan shadow-glow md:h-14 md:w-14">
-                    <t.icon className="h-5 w-5" />
+                    <t.icon className="apfu-icon h-5 w-5" />
                   </span>
                   <div className="md:mt-4">
                     <div className="text-xs uppercase tracking-widest text-cyan">Mốc {String(i + 1).padStart(2, "0")}</div>
